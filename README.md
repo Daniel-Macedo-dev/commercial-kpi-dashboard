@@ -6,7 +6,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white)](https://python.org)
 [![Streamlit](https://img.shields.io/badge/streamlit-1.x-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io)
 [![Plotly](https://img.shields.io/badge/plotly-charts-3F4F75?logo=plotly&logoColor=white)](https://plotly.com)
-[![pytest](https://img.shields.io/badge/testes-68%20aprovados-brightgreen?logo=pytest&logoColor=white)](tests/)
+[![pytest](https://img.shields.io/badge/testes-pytest-brightgreen?logo=pytest&logoColor=white)](tests/)
 [![dados](https://img.shields.io/badge/dados-apenas%20fictícios-orange)](data/)
 
 > **Aviso importante:** todos os dados, nomes de produtos, regiões, representantes e resultados presentes neste projeto são **completamente fictícios e gerados aleatoriamente**. Este projeto **não é afiliado, patrocinado nem representativo** de nenhuma empresa real, incluindo Johnson & Johnson ou qualquer outra organização.
@@ -57,7 +57,7 @@ Para recrutadores e entrevistadores — coloque o dashboard em funcionamento em 
 pip install -r requirements.txt           # 1. instalar dependências
 python src/sample_data_generator.py       # 2. gerar dataset fictício
 streamlit run app.py                      # 3. abrir http://localhost:8501
-python -m pytest -v                       # 4. rodar os 68 testes unitários
+python -m pytest -v                       # 4. rodar os testes
 ```
 
 O que explorar no dashboard:
@@ -81,7 +81,7 @@ Este projeto foi desenvolvido para demonstrar competências práticas aplicadas 
 | Desenvolvimento de dashboard | Interface interativa com Streamlit e filtros reativos |
 | Interpretação de negócio | Resumo executivo com classificação automática (bom/alerta/ruim) |
 | Análise de suporte à decisão | Diagnósticos de desempenho por região, canal e linha de produto |
-| Python limpo e testável | Lógica de negócio separada da interface, 68 testes unitários |
+| Python limpo e testável | Lógica de negócio separada da interface, testes unitários com pytest |
 | Comunicação de insights | Geração automática de comentários de negócio a partir dos dados |
 
 ---
@@ -143,7 +143,7 @@ Este dashboard transforma uma planilha Excel em uma ferramenta de análise inter
 ## Estrutura do Projeto
 
 ```
-KPI/
+commercial-kpi-dashboard/
 ├── app.py                           # Ponto de entrada Streamlit (orquestração)
 ├── requirements.txt
 ├── README.md
@@ -164,7 +164,9 @@ KPI/
 │   ├── test_kpi_calculator.py       # Testes unitários para lógica de KPI
 │   ├── test_insights.py             # Testes para resumo executivo e diagnósticos
 │   ├── test_i18n.py                 # Testes para traduções i18n
-│   └── test_display_map.py          # Testes para mapeamento de exibição
+│   ├── test_display_map.py          # Testes para mapeamento de exibição
+│   ├── test_data_cleaning.py        # Testes para limpeza e colunas derivadas
+│   └── test_data_loader.py          # Testes para carga e validação do schema
 ├── assets/
 │   ├── screenshot.png               # Captura 1 — visão geral com filtros e KPIs
 │   ├── screenshot2.png              # Captura 2 — atingimento e indicadores
@@ -265,12 +267,14 @@ Se alguma coluna obrigatória estiver ausente, o aplicativo exibe um erro listan
 
 ## Validação e Testes
 
-O projeto inclui **68 testes unitários** distribuídos em quatro arquivos:
+O projeto inclui testes unitários com pytest em seis arquivos:
 
-- **`tests/test_kpi_calculator.py`** — todas as 13 funções de KPI, incluindo casos extremos de divisão por zero
+- **`tests/test_kpi_calculator.py`** — as funções de KPI, incluindo casos extremos de divisão por zero
 - **`tests/test_insights.py`** — `build_dimension_diagnostics` (agregação, atingimento, gap, ordenação) e `generate_executive_summary` (estrutura, lógica de status, caso extremo de região única)
 - **`tests/test_i18n.py`** — busca de tradução, fallback de idioma, interpolação com kwargs e paridade de chaves PT/EN
 - **`tests/test_display_map.py`** — mapeamento de valores (regiões, canais, linhas de produto), mapeamento reverso, fallback para valor desconhecido, round-trip de filtro e tradução de cabeçalhos de coluna
+- **`tests/test_data_cleaning.py`** — limpeza dos dados e colunas derivadas
+- **`tests/test_data_loader.py`** — carga do Excel e validação das colunas obrigatórias
 
 A lógica de negócio vive inteiramente nos módulos de `src/` sem dependência do Streamlit — pode ser importada, testada e reutilizada de forma independente.
 
